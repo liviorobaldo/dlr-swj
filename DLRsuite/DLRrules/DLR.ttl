@@ -74,9 +74,9 @@
 :includes rdf:type rdf:Property; rdfs:domain time:Interval; rdfs:range time:Interval.
 [rdf:type :InferenceRule;
 	:has-sparql-code """CONSTRUCT{?I :includes ?sI}
-						WHERE{{?I time:hasBeginning/rdf:type :minusInfinity}UNION
+						WHERE{{?I time:hasBeginning/rdf:type :minusInfinity. ?sI rdf:type time:Interval.}UNION
 							  {?I time:hasBeginning*/time:inXSDDateTime ?bI. ?sI time:hasBeginning*/time:inXSDDateTime ?bsI. FILTER(?bI<=?bsI)}
-							  {?I time:hasEnd/rdf:type :plusInfinity}UNION
+							  {?I time:hasEnd/rdf:type :plusInfinity. ?sI rdf:type time:Interval.}UNION
 							  {?I time:hasEnd*/time:inXSDDateTime ?eI. ?sI time:hasEnd*/time:inXSDDateTime ?esI. FILTER(?esI<=?eI)}}"""^^xsd:string].
 						
 #The property 'intersects' and the SPARQL rule to infer when one time:Interval intersects with another (sub-)time:Interval.
